@@ -15,8 +15,6 @@ const SP = 0x20, TAB = 0x09, LF = 0x0a;
 
 function squeeze(buf) {
   if (buf.length === 0) return buf; // empty input -> empty output
-  // Fast path: no blanks at all -> output is byte-identical to input.
-  if (!buf.includes(SP) && !buf.includes(TAB)) return buf;
   const out = Buffer.allocUnsafe(buf.length);
   let w = 0;
   let i = 0;
